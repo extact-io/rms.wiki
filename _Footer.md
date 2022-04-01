@@ -1,1 +1,0 @@
-Copyright © extact.io 2022.
