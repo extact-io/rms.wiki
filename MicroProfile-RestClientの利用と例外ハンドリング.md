@@ -144,3 +144,4 @@ public class ClientExceptionMapper implements ResponseExceptionMapper<RuntimeExc
     ...
 }
 ```
+クライアント側ではMicroProfile RestClientの例外ハンドラの仕組みを使うことで、アプリ側に意識させることなくサーバ側で発生した例外に対応する例外を発生させることができる。
