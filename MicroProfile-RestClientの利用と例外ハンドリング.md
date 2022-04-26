@@ -1,4 +1,4 @@
-> RMSアプリにおけるMicroProfile RestClientの利用とクライアント／サーバ間における例外ハンドリグに対するアーキテクチャ説明
+> RMSアプリにおけるMicroProfile RestClientの利用とクライアント／サーバ間における例外ハンドリグに対するアーキテクチャの説明
 ## MicroProfile Rest Clientの利用
 [Remote接続時](https://github.com/extact-io/rms#remote%E6%8E%A5%E7%B6%9A%E6%99%82%E3%81%AE%E7%89%A9%E7%90%86%E9%85%8D%E7%BD%AE)におけるクライアントからのREST API呼び出しは以下の理由からJAX-RSのClinet APIではなくMicroProfile RestClientを利用する
 
