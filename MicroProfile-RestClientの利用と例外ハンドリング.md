@@ -42,7 +42,7 @@ public interface RentalReservationRestClient {
 1. 呼び出し先の接続先情報が定義されている設定キーを指定 
 2. `RestClient`インタフェースと組み合わせるJAX-RSのプロバイダを指定
 3. このインタフェースが対象とするURLパス
-4. リクエスト方法を指定。例は「1.で指定されている接続先＋3.のパス」に引数のMapをJSON化したものをBODYにセットしてPOSTで送信するとなる 
+4. リクエスト方法を指定。例は「1.で指定されている接続先＋3.のパス(`/rms/login`)」に引数のMapをJSON化したものをBODYにセットしてPOSTで送信するとなる 
 
 - 利用者側のコード([RentalReservationClientRemoteApi](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/RentalReservationClientRemoteApi.java))
 ```Java
