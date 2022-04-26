@@ -17,9 +17,9 @@ rmsアプリのREST API呼び出しに横断的に現れる以下の要素をJAX
 |[RmsTypeParameterFeature](https://github.com/extact-io/rms/blob/main/rms-platform/src/main/java/io/extact/rms/platform/jaxrs/converter/RmsTypeParameterFeature.java)|上記JsonbRmsConfigとParamRmsConverterProviderをまとめて登録するJAX-RSのFeature実装|
 |[ClientExceptionMapper](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/rest/ClientExceptionMapper.java)|クライアント側の例外ハンドラー（詳細は後述）|
 |[JwtConsumeResponseFilter](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/auth/JwtConsumeResponseFilter.java)|レスポンスヘッダから取得したJWTをCDIのEvent機能で通知を行うレスポンスフィルタ|
-|[JwtClientHeadersFactory](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/auth/JwtClientHeadersFactory.java)|通知で受け取ったJWTをリクエストヘッダに設定するMicroProfile RestClientのClientHeadersFactory[^1]実装|
+|[JwtClientHeadersFactory](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/auth/JwtClientHeadersFactory.java)|通知で受け取ったJWTをリクエストヘッダに設定するMicroProfile RestClientのClientHeadersFactory`*1`実装|
 
-[^1]: ClientHeadersFactoryは
+*1: MicroProfile RestClientが独自に持つリクエストヘッダの操作を行うための拡張インタフェース。ClientHeadersFactoryインタフェースを実装することでアプリはリクエストヘッダーに対する任意の操作を実装することができる。
 
 ## RestClientインタフェースの定義と利用
 Proxyインスタンスの元ネタとなるRestClientインタフェースを以下のとおりに定義する。Providerの登録以外は呼び出す先のREST API([Resourceクラス](https://github.com/extact-io/rms/blob/main/rms-server/src/main/java/io/extact/rms/external/webapi/WebApiSpec.java))と基本的には同じになる。また、Providerには上述の実装を登録する
