@@ -19,7 +19,7 @@ rmsアプリのREST API呼び出しに横断的に現れる以下の要素をJAX
 |[JwtConsumeResponseFilter](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/auth/JwtConsumeResponseFilter.java)|レスポンスヘッダから取得したJWTをCDIのEvent機能で通知を行うレスポンスフィルタ|
 |[JwtClientHeadersFactory](https://github.com/extact-io/rms/blob/main/rms-client-api-remote/src/main/java/io/extact/rms/client/api/adaptor/remote/auth/JwtClientHeadersFactory.java)|通知で受け取ったJWTをリクエストヘッダに設定するMicroProfile RestClientのClientHeadersFactory`*1`実装|
 
-*1: MicroProfile RestClientが独自に持つリクエストヘッダの操作を行うための拡張インタフェース。ClientHeadersFactoryインタフェースを実装することでアプリはリクエストヘッダーに対する任意の操作を実装することができる。
+*1: MicroProfile RestClientが独自に持つリクエストヘッダの操作を行うための拡張インタフェース。ClientHeadersFactoryインタフェースを実装することでアプリはリクエストヘッダーに対する任意の操作を実装することができる
 
 ## RestClientインタフェースの定義と利用
 Proxyインスタンスの元ネタとなるRestClientインタフェースを以下のとおりに定義する。Providerの登録以外は呼び出す先のREST API([Resourceクラス](https://github.com/extact-io/rms/blob/main/rms-server/src/main/java/io/extact/rms/external/webapi/WebApiSpec.java))と基本的には同じになる。また、Providerには上述の実装を登録する
@@ -63,7 +63,7 @@ public class RentalReservationClientRemoteApi implements RentalReservationClient
 ## REST APIの例外ハンドリングを透過的に行う
 サーバ側（RESTリソース）で例外が発生した場合、RESTクライアントは別プロセスのため例外オブジェクトをそのまま伝播させることはできない。このため、例外オブジェクトをHTTPレスポンスへパースまたは復元する必要があるがこれは面倒な作業となる
 
-JAX-RSにはサーバ側の例外ハンドラの仕組みは用意されているがクライアント側にはない。これに対しMicroProfile RestClientではクライアント側の例外ハンドラ(`ResponseExceptionMapper`)の仕組みが用意された。これを利用することで例外発生時にHTTPプロトコルを意識せず例外を透過的に扱うことが容易にできるようなる。
+JAX-RSにはサーバ側の例外ハンドラの仕組みは用意されているがクライアント側にはない。これに対しMicroProfile RestClientではクライアント側の例外ハンドラ(`ResponseExceptionMapper`)の仕組みが用意された。これを利用することで例外発生時にHTTPプロトコルを意識せず例外を透過的に扱うことが容易にできるようなる
 
 ### サーバ側の例外ハンドラ
 - サーバ側のJAX-RSの例外ハンドラコード([ServerExceptionMappers](https://github.com/extact-io/rms/blob/main/rms-server/src/main/java/io/extact/rms/external/webapi/mapper/ServerExceptionMappers.java))
